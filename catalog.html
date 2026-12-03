@@ -25,6 +25,7 @@
     <script src="js/data.js" defer></script>
     <script src="js/product-utils.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
     <script src="js/catalog.js" defer></script>
     <script src="js/validation.js" defer></script>
 </head>
@@ -41,6 +42,7 @@
                     <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html"
                             aria-current="page">Каталог</a></li>
                     <li class="site-nav__item"><a class="site-nav__link" href="product1.html">Пластинка</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина<span data-cart-count></span></a></li>
                     <li class="site-nav__item"><a class="site-nav__link" href="order.html">Оформить заказ</a></li>
                     <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
                 </ul>
@@ -102,6 +104,7 @@
                 <h2>Пластинки и аксессуары</h2>
                 <p data-catalog-count role="status"></p>
                 <p data-favorites-status role="status"></p>
+                <p class="catalog-cart-status" data-cart-status role="status"></p>
                 <p data-catalog-empty hidden>По выбранным условиям ничего не найдено.</p>
                 <div class="products-grid" data-products-container></div>
                 <noscript>

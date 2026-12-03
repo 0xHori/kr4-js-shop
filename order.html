@@ -26,6 +26,7 @@
     <script src="js/data.js" defer></script>
     <script src="js/product-utils.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
     <script src="js/validation.js" defer></script>
 </head>
 
@@ -40,6 +41,7 @@
                     <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
                     <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
                     <li class="site-nav__item"><a class="site-nav__link" href="product1.html">Пластинка</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="cart.html">Корзина<span data-cart-count></span></a></li>
                     <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="order.html"
                             aria-current="page">Оформить заказ</a></li>
                     <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
@@ -61,6 +63,13 @@
 
         <div class="order-layout">
             <section class="order-layout__main">
+                <section class="order-summary-card" aria-labelledby="cart-order-title" data-cart-order hidden>
+                    <h2 id="cart-order-title">Состав заказа</h2>
+                    <ul data-cart-order-items></ul>
+                    <p data-cart-order-total></p>
+                    <a href="cart.html">Изменить корзину</a>
+                </section>
+                <p class="form-error" data-cart-order-message role="status" hidden></p>
                 <form class="order-form" id="page-order-form" action="#" method="post" novalidate>
                     <div class="order-form__field">
                         <label class="order-form__label" for="page-order-name">Ваше имя и фамилия</label>

@@ -70,7 +70,13 @@ function createProductCard(product) {
   order.type = 'button';
   order.dataset.productId = String(product.id);
   order.disabled = !product.isAvailable;
-  actions.append(order);
+  const addToCart = createCatalogElement('button', 'button', 'В корзину');
+  addToCart.classList.add('button--secondary');
+  addToCart.type = 'button';
+  addToCart.disabled = !product.isAvailable;
+  addToCart.dataset.cartAdd = String(product.id);
+  addToCart.setAttribute('aria-label', `В корзину: ${product.title}`);
+  actions.append(order, addToCart);
 
   const favorite = createCatalogElement('button', 'button');
   favorite.classList.add('button--secondary');

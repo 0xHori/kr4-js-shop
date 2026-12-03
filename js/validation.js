@@ -37,7 +37,7 @@ function getFieldError(field) {
 }
 
 function attachValidation(form, success, onSuccess) {
-  const fields = [...form.elements].filter((field) => field.willValidate && field.id);
+  const fields = [...form.elements].filter((field) => field.id && field.name && field.type !== 'hidden');
   const errors = new Map();
   for (const field of fields) {
     const error = document.createElement('p');
@@ -75,6 +75,7 @@ function attachValidation(form, success, onSuccess) {
     success.hidden = true;
     let firstInvalid;
     for (const field of fields) {
+      if (!field.willValidate) continue;
       const message = getFieldError(field);
       showError(field, message);
       if (message && !firstInvalid) firstInvalid = field;
@@ -137,11 +138,13 @@ if (pageOrderForm) {
     price.textContent = product ? `К оплате: ${formatPrice(getFinalPrice(product))}` : '';
   }
 
-  const selected = new URLSearchParams(location.search).get('product');
+  const query = new URLSearchParams(location.search);
+  const selected = query.get('product');
   const option = [...productSelect.options].find(({ value }) => value === selected);
   if (option) option.selected = true;
   updateOrderPrice();
   productSelect.addEventListener('change', updateOrderPrice);
   pageOrderForm.addEventListener('reset', () => setTimeout(updateOrderPrice, 0));
-  attachValidation(pageOrderForm, document.querySelector('#page-success-message'), () => {});
+  const completeCart = query.get('cart') === '1' ? setupCartCheckout(productSelect) : () => {};
+  attachValidation(pageOrderForm, document.querySelector('#page-success-message'), completeCart);
 }

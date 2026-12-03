@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Корзина виниловых пластинок и аксессуаров VinylShop.">
+    <title>Корзина — VinylShop</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/product-utils.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/cart.js" defer></script>
+</head>
+<body id="top">
+    <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="site-header__logo" href="index.html">VinylShop</a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="product1.html">Пластинка</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="cart.html" aria-current="page">Корзина<span data-cart-count></span></a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="order.html">Оформить заказ</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-intro">
+            <h1 tabindex="-1" data-cart-heading>Корзина</h1>
+            <noscript><p>Для работы корзины включите JavaScript.</p></noscript>
+        </section>
+        <section class="cart-panel" data-cart-page aria-label="Товары в корзине">
+            <p data-cart-empty hidden>Корзина пуста.</p>
+            <ul class="cart-list" data-cart-items></ul>
+            <p data-cart-total role="status"></p>
+            <div class="product-card__actions">
+                <a class="button button--primary" data-cart-checkout href="order.html?cart=1" hidden>Оформить заказ</a>
+                <a class="button button--secondary" href="catalog.html">Перейти в каталог</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 VinylShop. Все права защищены.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+    </footer>
+
+    <a class="scroll-top-button" href="#top" aria-label="Вернуться в начало страницы">&#8593;</a>
+</body>
+
+</html>
