@@ -27,16 +27,25 @@ const messageElement = document.querySelector('.js-message');
 const productOutput = document.querySelector('.product-output');
 
 if (messageElement && productOutput) {
-  console.table(product);
-  console.log({
-    price: formatPrice(product.price),
-    discount: calculateDiscount(product.price, product.discountPercent),
-    finalPrice: calculateFinalPrice(product.price, product.discountPercent),
-    status: getProductStatus(product),
-    summary: createProductSummary(product)
-  });
-  messageElement.textContent = 'JavaScript подключён корректно.';
-  productOutput.textContent = createProductSummary(product);
+  const availableCount = countAvailableProducts(products);
+  const averagePrice = formatPrice(calculateAveragePrice(products));
+  const prepared = getPreparedProducts(products, 'альбом', 'rap', 'asc');
+  const searchResults = searchProducts(products, 'ко');
+
+  console.table(products);
+  console.log('Названия товаров', getProductTitles(products));
+  console.table(getAvailableProducts(products));
+  console.table(searchResults);
+  console.table(filterProductsByCategory(products, 'rap'));
+  console.table(sortProductsByPrice(products, 'desc'));
+  console.log('Поиск товара №3', findProductById(products, 3));
+  console.log('Стоимость каталога', formatPrice(calculateTotalPrice(products)));
+  console.log('Средняя цена', averagePrice);
+  console.table(prepared);
+
+  messageElement.textContent = 'Массив товаров и функции обработки данных подключены.';
+  productOutput.textContent = `Всего товаров: ${products.length}. В наличии: ${availableCount}. `
+    + `Средняя цена со скидками: ${averagePrice}. По запросу «ко»: ${searchResults.length}.`;
 }
 
 // ==========================================
