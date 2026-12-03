@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Каталог виниловых пластинок магазина VinylShop. Фильтры по жанрам и ценам.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Каталог винила — VinylShop">
+    <meta property="og:description" content="Выбирайте пластинки любимых исполнителей в каталоге VinylShop.">
+    <title>Каталог винила — VinylShop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Unbounded:wght@600;800&display=swap">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Unbounded:wght@600;800&display=swap"
+        media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Unbounded:wght@600;800&display=swap">
+    </noscript>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body id="top">
+    <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a class="site-header__logo" href="index.html">VinylShop</a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html"
+                            aria-current="page">Каталог</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="product1.html">Пластинка</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="order.html">Оформить заказ</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a class="breadcrumbs__link" href="index.html">Главная</a>
+            <span class="breadcrumbs__current">Каталог</span>
+        </nav>
+
+        <section class="section">
+            <h1>Каталог пластинок</h1>
+            <p>Фильтруйте издания по музыкальным жанрам, статусу наличия и диапазону стоимости.</p>
+        </section>
+
+        <section class="catalog-layout">
+            <aside class="catalog-filters">
+                <h2 class="catalog-filters__title">Фильтры</h2>
+                <form class="filters-form" action="#" method="get">
+                    <fieldset class="filters-form__group">
+                        <legend class="filters-form__legend">Жанр музыки</legend>
+                        <!-- Радиокнопки: выбор жанра взаимоисключающий,
+                             «Все направления» не может конфликтовать с конкретным жанром -->
+                        <label class="filters-form__label">
+                            <input class="filters-form__radio" type="radio" name="genre" value="all" checked>
+                            Все направления
+                        </label>
+                        <label class="filters-form__label">
+                            <input class="filters-form__radio" type="radio" name="genre" value="russian-rock">
+                            Русский рок и панк
+                        </label>
+                        <label class="filters-form__label">
+                            <input class="filters-form__radio" type="radio" name="genre" value="rap">
+                            Рэп и хип-хоп
+                        </label>
+                        <label class="filters-form__label">
+                            <input class="filters-form__radio" type="radio" name="genre" value="pop">
+                            Поп и эстрада
+                        </label>
+                    </fieldset>
+
+                    <fieldset class="filters-form__group">
+                        <legend class="filters-form__legend">Цена (руб.)</legend>
+                        <label class="filters-form__label" for="price-from">От</label>
+                        <input class="filters-form__input" id="price-from" name="price-from" type="number" min="0"
+                            placeholder="1000">
+
+                        <label class="filters-form__label" for="price-to">До</label>
+                        <input class="filters-form__input" id="price-to" name="price-to" type="number" min="0"
+                            placeholder="10000">
+                    </fieldset>
+
+                    <button class="button button--primary" type="submit">Применить фильтр</button>
+                </form>
+            </aside>
+
+            <section class="catalog-products">
+                <h2>Пластинки в наличии</h2>
+                <div class="products-grid">
+                    <!-- Товар 1 -->
+                    <article class="product-card product-card--featured">
+                        <span class="product-card__badge product-card__badge--featured">Хит</span>
+                        <div class="product-card__image-wrapper">
+                            <img class="product-card__image" src="images/album-1.webp"
+                                alt="Обложка альбома Кишлак — СХИК2" loading="lazy" width="400" height="400">
+                        </div>
+                        <h3 class="product-card__title">СХИК2</h3>
+                        <p class="product-card__description">Кишлак (2023) — Поп-рэп / Панк</p>
+                        <p class="product-card__price">Цена: 4 200 руб.</p>
+                        <div class="product-card__actions">
+                            <a class="button button--secondary" href="product1.html"
+                                aria-label="Подробнее об альбоме Кишлак — СХИК2">Подробнее</a>
+                            <button class="button button--primary product-card__button" type="button"
+                                data-product="Кишлак — СХИК2">
+                                Заказать
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Товар 2 -->
+                    <article class="product-card product-card--discount">
+                        <span class="product-card__badge product-card__badge--discount">-15%</span>
+                        <div class="product-card__image-wrapper">
+                            <img class="product-card__image" src="images/album-2.webp"
+                                alt="Обложка альбома Бесплатный Автобус — Мы убили сон" loading="lazy" width="400"
+                                height="400">
+                        </div>
+                        <h3 class="product-card__title">Мы убили сон</h3>
+                        <p class="product-card__description">Бесплатный Автобус (2021) — Альтернатива / Поп</p>
+                        <p class="product-card__price">Цена: 3 800 руб.</p>
+                        <div class="product-card__actions">
+                            <a class="button button--secondary" href="product2.html"
+                                aria-label="Подробнее об альбоме Бесплатный Автобус — Мы убили сон">Подробнее</a>
+                            <button class="button button--primary product-card__button" type="button"
+                                data-product="Бесплатный Автобус — Мы убили сон">
+                                Заказать
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Товар 3 -->
+                    <article class="product-card">
+                        <span class="product-card__badge product-card__badge--new">New</span>
+                        <div class="product-card__image-wrapper">
+                            <img class="product-card__image" src="images/album-3.webp"
+                                alt="Обложка альбома Три дня дождя — Байполар" loading="lazy" width="400" height="400">
+                        </div>
+                        <h3 class="product-card__title">Байполар</h3>
+                        <p class="product-card__description">Три дня дождя (2022) — Альтернативный рок / Поп-рок</p>
+                        <p class="product-card__price">Цена: 5 400 руб.</p>
+                        <div class="product-card__actions">
+                            <a class="button button--secondary" href="product3.html"
+                                aria-label="Подробнее об альбоме Три дня дождя — Байполар">Подробнее</a>
+                            <button class="button button--primary product-card__button" type="button"
+                                data-product="Три дня дождя — Байполар">
+                                Заказать
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Товар 4 -->
+                    <article class="product-card">
+                        <div class="product-card__image-wrapper">
+                            <img class="product-card__image" src="images/album-4.webp"
+                                alt="Обложка альбома Король и Шут — Будь как дома, Путник…" loading="lazy" width="400"
+                                height="400">
+                        </div>
+                        <h3 class="product-card__title">Будь как дома, Путник…</h3>
+                        <p class="product-card__description">Король и Шут (1997) — Хоррор-панк / Фолк-рок</p>
+                        <p class="product-card__price">Цена: 4 600 руб.</p>
+                        <div class="product-card__actions">
+                            <a class="button button--secondary" href="product4.html"
+                                aria-label="Подробнее об альбоме Король и Шут — Будь как дома, Путник…">Подробнее</a>
+                            <button class="button button--primary product-card__button" type="button"
+                                data-product="Король и Шут — Будь как дома, Путник…">
+                                Заказать
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Товар 5 -->
+                    <article class="product-card">
+                        <div class="product-card__image-wrapper">
+                            <img class="product-card__image" src="images/album-5.webp"
+                                alt="Обложка альбома Noize MC — Новый альбом" loading="lazy" width="400" height="400">
+                        </div>
+                        <h3 class="product-card__title">Новый альбом</h3>
+                        <p class="product-card__description">Noize MC (2012) — Рэп-рок / Альтернатива</p>
+                        <p class="product-card__price">Цена: 3 900 руб.</p>
+                        <div class="product-card__actions">
+                            <a class="button button--secondary" href="product5.html"
+                                aria-label="Подробнее об альбоме Noize MC — Новый альбом">Подробнее</a>
+                            <button class="button button--primary product-card__button" type="button"
+                                data-product="Noize MC — Новый альбом">
+                                Заказать
+                            </button>
+                        </div>
+                    </article>
+
+                    <!-- Товар 6 -->
+                    <article class="product-card">
+                        <div class="product-card__image-wrapper">
+                            <img class="product-card__image" src="images/album-6.webp"
+                                alt="Обложка альбома Юрия Шатунова — Детство" loading="lazy" width="400" height="400">
+                        </div>
+                        <h3 class="product-card__title">Детство</h3>
+                        <p class="product-card__description">Юрий Шатунов (1991) — Поп / Эстрада</p>
+                        <p class="product-card__price">Цена: 4 500 руб.</p>
+                        <div class="product-card__actions">
+                            <a class="button button--secondary" href="product6.html"
+                                aria-label="Подробнее об альбоме Юрия Шатунова — Детство">Подробнее</a>
+                            <button class="button button--primary product-card__button" type="button"
+                                data-product="Юрий Шатунов — Детство">
+                                Заказать
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 VinylShop. Все права защищены.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+    </footer>
+
+    <!-- Модальное окно -->
+    <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+        <h2 class="order-dialog__title" id="order-dialog-title">Быстрое оформление заказа</h2>
+        <form class="order-form" id="order-form" action="#" method="post" novalidate>
+            <input id="selected-product" name="selected-product" type="hidden">
+
+            <div class="order-form__field">
+                <label class="order-form__label" for="catalog-order-name">Имя</label>
+                <input class="order-form__input" id="catalog-order-name" name="name" type="text"
+                    placeholder="Введите ваше имя" minlength="2" autocomplete="given-name" required>
+            </div>
+
+            <div class="order-form__field">
+                <label class="order-form__label" for="catalog-order-email">E-mail</label>
+                <input class="order-form__input" id="catalog-order-email" name="email" type="email"
+                    placeholder="example@mail.ru" autocomplete="email" required>
+            </div>
+
+            <div class="order-form__field">
+                <label class="order-form__label" for="catalog-order-phone">Телефон</label>
+                <input class="order-form__input" id="catalog-order-phone" name="phone" type="tel" inputmode="tel"
+                    placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required
+                    aria-describedby="catalog-order-phone-help">
+                <small class="order-form__help" id="catalog-order-phone-help">Формат: +7 (900) 000-00-00</small>
+            </div>
+
+            <div class="order-form__field order-form__field--checkbox">
+                <label class="order-form__checkbox-label">
+                    <input class="order-form__checkbox" id="catalog-order-agreement" name="agreement" type="checkbox"
+                        required>
+                    Я согласен на обработку персональных данных
+                </label>
+            </div>
+
+            <div class="order-form__actions">
+                <button class="button button--secondary" type="button" id="close-order-dialog"
+                    aria-label="Закрыть модальное окно">Закрыть</button>
+                <button class="button button--primary" type="submit">Отправить заявку</button>
+            </div>
+        </form>
+    </dialog>
+
+    <p class="success-message" id="success-message" role="status" hidden>
+        Заявка успешно оформлена!
+    </p>
+
+    <a class="scroll-top-button" href="#top" aria-label="Вернуться в начало страницы">&#8593;</a>
+</body>
+
+</html>
