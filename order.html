@@ -26,6 +26,7 @@
     <script src="js/data.js" defer></script>
     <script src="js/product-utils.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/validation.js" defer></script>
 </head>
 
 <body id="top">
@@ -76,22 +77,17 @@
                     <div class="order-form__field">
                         <label class="order-form__label" for="page-order-phone">Номер телефона</label>
                         <input class="order-form__input" id="page-order-phone" name="phone" type="tel" inputmode="tel"
-                            placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required
+                            placeholder="+7 (900) 000-00-00" required
                             aria-describedby="page-order-phone-help">
-                        <small class="order-form__help" id="page-order-phone-help">Формат: +7 (900) 000-00-00</small>
+                        <small class="order-form__help" id="page-order-phone-help">Примеры: +7 (900) 000-00-00 или 89000000000</small>
                     </div>
 
                     <div class="order-form__field">
-                        <label class="order-form__label" for="page-order-product">Выбранный альбом</label>
+                        <label class="order-form__label" for="page-order-product">Выбранный товар</label>
                         <select class="order-form__select" id="page-order-product" name="product" required>
                             <option value="">Выберите позицию</option>
-                            <option value="kishlak" selected>Кишлак — СХИК2 (4 200 руб.)</option>
-                            <option value="free-bus">Бесплатный Автобус — Мы убили сон (3 800 руб.)</option>
-                            <option value="three-days-rain">Три дня дождя — Байполар (5 400 руб.)</option>
-                            <option value="korol-i-shut">Король и Шут — Будь как дома, Путник… (4 600 руб.)</option>
-                            <option value="noize-mc">Noize MC — Новый альбом (3 900 руб.)</option>
-                            <option value="yuri-shatunov">Юрий Шатунов — Детство (4 500 руб.)</option>
                         </select>
+                        <p data-order-price role="status"></p>
                     </div>
 
                     <div class="order-form__field">
@@ -134,9 +130,7 @@
             </aside>
         </div>
 
-        <p class="success-message" id="page-success-message" role="status" hidden>
-            Ваш заказ успешно принят! Номер отправления поступит в SMS и на e-mail.
-        </p>
+        <p class="success-message" id="page-success-message" role="status" hidden></p>
     </main>
 
     <footer class="site-footer">
