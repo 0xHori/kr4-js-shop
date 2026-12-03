@@ -74,7 +74,7 @@ function renderCart() {
   list.replaceChildren(...lines.map(({ product, quantity }) => {
     const row = cartElement('li', '', 'cart-line');
     const unitPrice = getFinalPrice(product);
-    const actions = cartElement('div', '', 'product-card__actions');
+    const actions = cartElement('div', '', 'cart-actions');
     const decrease = cartAction(product, 'decrease', '−', 'Уменьшить количество');
     decrease.disabled = quantity <= 1;
     const increase = cartAction(product, 'increase', '+', 'Увеличить количество');

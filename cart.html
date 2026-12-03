@@ -32,15 +32,20 @@
     </header>
 
     <main id="main">
-        <section class="page-intro">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a class="breadcrumbs__link" href="index.html">Главная</a>
+            <span class="breadcrumbs__current">Корзина</span>
+        </nav>
+
+        <section class="section cart-intro">
             <h1 tabindex="-1" data-cart-heading>Корзина</h1>
             <noscript><p>Для работы корзины включите JavaScript.</p></noscript>
         </section>
-        <section class="cart-panel" data-cart-page aria-label="Товары в корзине">
+        <section class="section cart-panel" data-cart-page aria-label="Товары в корзине">
             <p data-cart-empty hidden>Корзина пуста.</p>
             <ul class="cart-list" data-cart-items></ul>
             <p data-cart-total role="status"></p>
-            <div class="product-card__actions">
+            <div class="cart-actions">
                 <a class="button button--primary" data-cart-checkout href="order.html?cart=1" hidden>Оформить заказ</a>
                 <a class="button button--secondary" href="catalog.html">Перейти в каталог</a>
             </div>
