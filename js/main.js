@@ -27,7 +27,7 @@ const messageElement = document.querySelector('.js-message');
 const productOutput = document.querySelector('.product-output');
 
 if (messageElement && productOutput) {
-  console.table(product);
+  console.table(products);
   console.log({
     price: formatPrice(product.price),
     discount: calculateDiscount(product.price, product.discountPercent),
