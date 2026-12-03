@@ -26,9 +26,8 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
     <script src="js/data.js" defer></script>
-    <script src="js/main.js" defer></script>
     <script src="js/product-utils.js" defer></script>
-    <script src="js/validation.js" defer></script>
+    <script src="js/main.js" defer></script>
 </head>
 
 <body id="top">
@@ -114,7 +113,7 @@
                     <h3 class="product-card__title">Мы убили сон</h3>
                     <p class="product-card__description">Бесплатный Автобус (2021). Меланхоличный альбом на стыке
                         альтернативы и поп-музыки.</p>
-                    <p class="product-card__price">Цена: 3 230 руб. со скидкой</p>
+                    <p class="product-card__price">Цена: 3 800 руб.</p>
                     <div class="product-card__actions">
                         <a class="button button--secondary" href="product2.html"
                             aria-label="Подробнее об альбоме Бесплатный Автобус — Мы убили сон">Подробнее</a>
@@ -172,7 +171,6 @@
     <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
         <h2 class="order-dialog__title" id="order-dialog-title">Быстрое оформление заказа</h2>
         <form class="order-form" id="order-form" action="#" method="post" novalidate>
-            <p data-selected-label></p>
             <input id="selected-product" name="selected-product" type="hidden">
 
             <div class="order-form__field">
@@ -190,9 +188,9 @@
             <div class="order-form__field">
                 <label class="order-form__label" for="order-phone">Телефон</label>
                 <input class="order-form__input" id="order-phone" name="phone" type="tel" inputmode="tel"
-                    placeholder="+7 (900) 000-00-00" required
+                    placeholder="+7 (900) 000-00-00" pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$" required
                     aria-describedby="order-phone-help">
-                <small class="order-form__help" id="order-phone-help">Примеры: +7 (900) 000-00-00 или 89000000000</small>
+                <small class="order-form__help" id="order-phone-help">Формат: +7 (900) 000-00-00</small>
             </div>
 
             <div class="order-form__field">
@@ -226,7 +224,9 @@
         </form>
     </dialog>
 
-    <p class="success-message" id="success-message" role="status" hidden></p>
+    <p class="success-message" id="success-message" role="status" hidden>
+        Заявка успешно оформлена! Наш консультант свяжется с вами для уточнения деталей.
+    </p>
 
     <a class="scroll-top-button" href="#top" aria-label="Вернуться в начало страницы">&#8593;</a>
 </body>

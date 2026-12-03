@@ -820,34 +820,3 @@ a:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
-
-/* Состояния интерактивного каталога и формы заказа */
-.product-card__actions {
-  flex-wrap: wrap;
-}
-
-.product-card__actions .button[aria-pressed="true"] {
-  border-color: var(--color-primary);
-  font-weight: 700;
-}
-
-.product-card__actions .button:disabled {
-  cursor: default;
-  opacity: 0.65;
-}
-
-.original-price {
-  color: var(--color-muted);
-  font-weight: normal;
-}
-
-.form-error {
-  margin: 0;
-  color: var(--color-danger);
-  font-weight: 600;
-}
-
-[data-favorites-status]:empty,
-[data-order-price]:empty {
-  margin: 0;
-}

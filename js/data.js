@@ -1,18 +1,5 @@
 'use strict';
 
-const product = {
-  id: 1,
-  title: 'СХИК2',
-  artist: 'Кишлак',
-  category: 'rap',
-  price: 4200,
-  discountPercent: 0,
-  rating: 4.8,
-  isAvailable: true,
-  image: 'images/album-1.webp',
-  page: 'product1.html'
-};
-
 const categoryLabels = {
   'russian-rock': 'Русский рок и панк',
   rap: 'Рэп и хип-хоп',
@@ -21,7 +8,9 @@ const categoryLabels = {
 };
 
 const products = [
-  product,
+  { id: 1, title: 'СХИК2', artist: 'Кишлак', category: 'rap',
+    price: 4200, discountPercent: 0, rating: 4.8, isAvailable: true,
+    image: 'images/album-1.webp', page: 'product1.html' },
   { id: 2, title: 'Мы убили сон', artist: 'Бесплатный Автобус', category: 'pop',
     price: 3800, discountPercent: 15, rating: 4.5, isAvailable: true,
     image: 'images/album-2.webp', page: 'product2.html' },
@@ -43,4 +32,4 @@ const products = [
   { id: 8, title: 'Внутренние конверты', category: 'accessories',
     description: 'Комплект из 25 антистатических конвертов для пластинок 12″.',
     price: 890, discountPercent: 0, rating: 4.3, isAvailable: false }
-];
+].map((item) => ({ artist: '', description: '', image: '', page: '', ...item }));
